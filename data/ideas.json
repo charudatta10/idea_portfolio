@@ -1,0 +1,814 @@
+[
+  {
+    "id": "AI-001",
+    "name": "New Mathematical Neural Architecture",
+    "category": "AI Research",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Discover neural architectures grounded in mathematical, geometric, algebraic, graph or topological structures as alternatives or complements to Transformers.",
+    "problem": "Current neural architectures often rely on attention and large dense operations; there is room to investigate principled mathematical alternatives that map efficiently to hardware.",
+    "approach": [
+      "Survey candidate mathematical structures and their computational properties.",
+      "Define a minimal formal model and learning rule.",
+      "Compare expressivity, complexity, stability and sample efficiency against baselines.",
+      "Prototype GPU implementation and investigate FPGA mapping."
+    ],
+    "components": [
+      "Geometric operators",
+      "Graph/topological structures",
+      "Algebraic transformations",
+      "Evolutionary optimization",
+      "GPU and FPGA mapping"
+    ],
+    "depends_on": [
+      "AI-002",
+      "AI-004"
+    ],
+    "next_action": "Choose 2–3 mathematical families and define falsifiable benchmark hypotheses.",
+    "repo": "",
+    "notes": "Research direction; no specific architecture should be treated as validated yet."
+  },
+  {
+    "id": "AI-002",
+    "name": "Hybrid Multimodal Generative Neural Network",
+    "category": "AI Research",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Develop a shared generative framework for text, image, audio, video, 3D and game data using complementary generative mechanisms.",
+    "problem": "Separate modality-specific systems make cross-modal generation and efficient deployment difficult.",
+    "approach": [
+      "Define shared and modality-specific representations.",
+      "Combine adversarial, autoregressive, diffusion and transformer-style components where justified.",
+      "Explore modality-specific weight masks and routing.",
+      "Investigate MFDFA-inspired loss or regularization.",
+      "Evaluate each modality independently and jointly."
+    ],
+    "components": [
+      "GAN",
+      "Autoregression",
+      "Diffusion",
+      "Transformer blocks",
+      "Modality masks",
+      "MFDFA regularizer"
+    ],
+    "depends_on": [
+      "AI-001",
+      "AI-004"
+    ],
+    "next_action": "Write a minimal architecture specification for two modalities before expanding scope.",
+    "repo": "",
+    "notes": "Exploratory architecture; validate each component through ablation."
+  },
+  {
+    "id": "AI-003",
+    "name": "ShardX — Distributed Model Training",
+    "category": "Distributed AI",
+    "type": "Software",
+    "status": "Designed",
+    "priority": "High",
+    "summary": "A package for training models that exceed one GPU's memory by sharding model state and computation across multiple computers.",
+    "problem": "A single GPU cannot hold some models; multi-machine training is difficult to configure, especially across heterogeneous Windows/Linux systems.",
+    "approach": [
+      "Implement a two-node proof of concept.",
+      "Partition model layers or tensors using a hybrid strategy.",
+      "Use QUIC-based communication and explicit serialization.",
+      "Synchronize gradients and optimizer state.",
+      "Add failure handling, tests, benchmarks and documentation."
+    ],
+    "components": [
+      "Hybrid sharding",
+      "QUIC transport",
+      "Two-PC training",
+      "Gradient exchange",
+      "Checkpointing",
+      "Tests and docs"
+    ],
+    "depends_on": [
+      "NET-001"
+    ],
+    "next_action": "Define the first two-node training topology, tensor protocol and smallest end-to-end example.",
+    "repo": "",
+    "notes": "Requested deliverable previously included a package, working two-PC training, tests and documentation."
+  },
+  {
+    "id": "AI-004",
+    "name": "FPGA Generative AI",
+    "category": "AI Research",
+    "type": "Research",
+    "status": "Researching",
+    "priority": "High",
+    "summary": "Optimize generative neural networks for resource-constrained FPGA and edge deployment.",
+    "problem": "Generative AI workloads are expensive in power, memory and latency on edge devices.",
+    "approach": [
+      "Reuse validated GAN/MFDFA research foundations.",
+      "Explore quantization-aware training and fixed-point arithmetic.",
+      "Map operators to FPGA resources.",
+      "Measure latency, throughput, power and area.",
+      "Compare against GPU and CPU baselines."
+    ],
+    "components": [
+      "HEO",
+      "EWGAN",
+      "MFDFA GAN",
+      "2D-MFDFA GAN",
+      "Fixed-point quantization",
+      "Kintex-7"
+    ],
+    "depends_on": [
+      "AI-001",
+      "AI-002"
+    ],
+    "next_action": "Create a reproducible baseline table separating measured results from proposed targets.",
+    "repo": "",
+    "notes": "Existing research includes Kintex-7 KC705 and fixed-point implementation work."
+  },
+  {
+    "id": "AI-005",
+    "name": "AI Digital Forensics",
+    "category": "Cybersecurity",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Capture, reconstruct and audit AI-agent actions and execution histories for forensic investigation.",
+    "problem": "Agentic systems may execute multi-step actions whose provenance and evidence are difficult to reconstruct.",
+    "approach": [
+      "Define event and evidence schema.",
+      "Record tool calls, inputs, outputs, timestamps and identities.",
+      "Preserve tamper-evident logs.",
+      "Build timeline reconstruction and export.",
+      "Evaluate chain of custody and privacy."
+    ],
+    "components": [
+      "Event provenance",
+      "Tamper-evident logging",
+      "Timeline reconstruction",
+      "Evidence export",
+      "Agent audit"
+    ],
+    "depends_on": [],
+    "next_action": "Draft an agent event schema and threat model.",
+    "repo": ""
+  },
+  {
+    "id": "AI-006",
+    "name": "AI Vulnerability Discovery and Remediation",
+    "category": "Cybersecurity",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Use AI to identify, validate and help remediate software vulnerabilities with reproducible evidence.",
+    "problem": "Automated vulnerability reports often contain false positives and remediation may be disconnected from verification.",
+    "approach": [
+      "Analyze code and dependencies.",
+      "Generate candidate findings.",
+      "Create safe, isolated validation tests.",
+      "Rank severity and confidence.",
+      "Propose patches and rerun tests."
+    ],
+    "components": [
+      "Static analysis",
+      "Dependency analysis",
+      "Test generation",
+      "Patch generation",
+      "Verification"
+    ],
+    "depends_on": [
+      "DEV-003"
+    ],
+    "next_action": "Choose a narrow vulnerability class and define a safe evaluation dataset.",
+    "repo": ""
+  },
+  {
+    "id": "AI-007",
+    "name": "Sovereign and Efficient AI Infrastructure",
+    "category": "Distributed AI",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "Explore accessible, locally controlled AI infrastructure built from open models, edge compute and distributed resources.",
+    "problem": "Dependence on centralized providers can constrain cost, privacy, availability and local control.",
+    "approach": [
+      "Map local and distributed compute options.",
+      "Benchmark open-weight inference.",
+      "Explore edge acceleration.",
+      "Define privacy and governance requirements.",
+      "Document deployment tradeoffs."
+    ],
+    "components": [
+      "Open-weight models",
+      "Local inference",
+      "Edge AI",
+      "Distributed compute",
+      "Hardware acceleration"
+    ],
+    "depends_on": [
+      "AI-003",
+      "NET-002"
+    ],
+    "next_action": "Write a scope note distinguishing infrastructure research from a deployable product.",
+    "repo": ""
+  },
+  {
+    "id": "NET-001",
+    "name": "Banana RFC — P2P Networking Foundation",
+    "category": "P2P & Web3",
+    "type": "Software",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Build a minimal Rust-first peer-to-peer networking foundation with discovery, secure connections and relay fallback.",
+    "problem": "P2P applications repeatedly need reliable discovery, connectivity, identity and transport primitives.",
+    "approach": [
+      "Define networking invariants and protocol boundaries.",
+      "Implement peer identity and secure sessions.",
+      "Add DHT discovery and NAT traversal.",
+      "Prefer direct connections and fall back to relay.",
+      "Provide a minimal CLI/API and tests."
+    ],
+    "components": [
+      "Rust",
+      "Kademlia DHT",
+      "QUIC",
+      "Noise security",
+      "NAT traversal",
+      "Relay fallback"
+    ],
+    "depends_on": [
+      "NET-003"
+    ],
+    "next_action": "Write the protocol scope and smallest two-peer demo.",
+    "repo": ""
+  },
+  {
+    "id": "NET-002",
+    "name": "Distributed LLM Training and Inference Network",
+    "category": "Distributed AI",
+    "type": "Platform",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "Coordinate model training and inference across independent peer machines and their CPU/GPU resources.",
+    "problem": "Large models may exceed one machine's resources, while centralized infrastructure is costly.",
+    "approach": [
+      "Discover peers and their capabilities.",
+      "Distribute model shards or inference stages.",
+      "Transfer tensors over QUIC.",
+      "Handle membership changes and failures.",
+      "Explore federated and torrent-like distribution separately."
+    ],
+    "components": [
+      "Peer discovery",
+      "Model partitioning",
+      "Distributed inference",
+      "QUIC",
+      "DHT",
+      "Resource scheduling"
+    ],
+    "depends_on": [
+      "AI-003",
+      "NET-001"
+    ],
+    "next_action": "Decide whether the first milestone is distributed inference or training; avoid combining both initially.",
+    "repo": ""
+  },
+  {
+    "id": "NET-003",
+    "name": "Kademlia DHT Tracker",
+    "category": "P2P & Web3",
+    "type": "Software",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "A lightweight DHT-based peer/content tracker for decentralized applications.",
+    "problem": "Applications need discovery without relying on a single central tracker.",
+    "approach": [
+      "Define key/value record format and expiry.",
+      "Implement lookup, announce and refresh.",
+      "Add peer identity and abuse controls.",
+      "Measure lookup success and convergence."
+    ],
+    "components": [
+      "Kademlia",
+      "DHT records",
+      "Peer discovery",
+      "TTL",
+      "Rust"
+    ],
+    "depends_on": [
+      "NET-001"
+    ],
+    "next_action": "Specify record types and lookup/announce API.",
+    "repo": ""
+  },
+  {
+    "id": "NET-004",
+    "name": "Custom Rust Blockchain",
+    "category": "P2P & Web3",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "Investigate a minimal blockchain for identity, governance and verifiable credentials rather than a general-purpose chain by default.",
+    "problem": "Credential and governance systems need verifiability without unnecessary infrastructure complexity.",
+    "approach": [
+      "Define use cases and trust assumptions.",
+      "Compare existing chains and signed append-only logs.",
+      "Specify identity, credential and governance data.",
+      "Evaluate consensus only if multi-party ordering requires it.",
+      "Prototype verification."
+    ],
+    "components": [
+      "Rust",
+      "Cryptographic identity",
+      "Credential proofs",
+      "DAO governance",
+      "Consensus evaluation"
+    ],
+    "depends_on": [
+      "SEC-001",
+      "EDU-001"
+    ],
+    "next_action": "Write a decision note comparing blockchain, transparency log and signed database approaches.",
+    "repo": ""
+  },
+  {
+    "id": "NET-005",
+    "name": "Decentralized Federated Learning",
+    "category": "Distributed AI",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "Train models across peers while keeping raw data local and coordinating updates over a decentralized network.",
+    "problem": "Centralized training can require collecting sensitive data and centralized compute.",
+    "approach": [
+      "Define federation and threat model.",
+      "Compare parameter averaging and split learning.",
+      "Add peer discovery and secure aggregation options.",
+      "Evaluate non-IID data and unreliable peers."
+    ],
+    "components": [
+      "Federated optimization",
+      "Peer networking",
+      "Secure aggregation",
+      "Non-IID evaluation"
+    ],
+    "depends_on": [
+      "AI-003",
+      "NET-001"
+    ],
+    "next_action": "Define a small two-peer dataset experiment and privacy assumptions.",
+    "repo": ""
+  },
+  {
+    "id": "DEV-001",
+    "name": "Minimal Self-hosted AI Coding Platform",
+    "category": "Developer Tools",
+    "type": "Product",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "A small, modular, self-hosted coding assistant platform that works with local LLMs and Git repositories.",
+    "problem": "Large coding platforms can be resource-heavy or tied to hosted services.",
+    "approach": [
+      "Build repository context retrieval.",
+      "Integrate local model endpoint.",
+      "Support diff-based edits and user approval.",
+      "Add terminal/tool execution with sandboxing.",
+      "Integrate Git status and patch review."
+    ],
+    "components": [
+      "Local LLM",
+      "Repository indexing",
+      "Agent loop",
+      "Diff editor",
+      "Sandbox",
+      "Git"
+    ],
+    "depends_on": [
+      "DEV-003"
+    ],
+    "next_action": "Define the smallest vertical slice: inspect repository, propose patch, run tests, show diff.",
+    "repo": ""
+  },
+  {
+    "id": "DEV-002",
+    "name": "Nucleus Browser OS",
+    "category": "Developer Tools",
+    "type": "Product",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "A lightweight browser-based operating environment with local-first tools and a client-side agent.",
+    "problem": "Many browser workspaces load slowly and depend on remote services for basic workflows.",
+    "approach": [
+      "Keep the shell small and single-page.",
+      "Lazy-load applications.",
+      "Provide local storage and offline support.",
+      "Integrate a client-side agent through PocketFlow.",
+      "Measure startup and memory."
+    ],
+    "components": [
+      "HTML/CSS/JavaScript",
+      "PWA",
+      "WebAssembly",
+      "PocketFlow",
+      "Lazy loading"
+    ],
+    "depends_on": [
+      "DEV-003"
+    ],
+    "next_action": "Audit the current Nucleus prototype and define the shell/app boundary.",
+    "repo": "https://chaito10.github.io/Nucleus/"
+  },
+  {
+    "id": "DEV-003",
+    "name": "Lightweight AI Agent Framework",
+    "category": "Developer Tools",
+    "type": "Software",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "A minimal orchestration layer for local agents, tools and controlled workflows.",
+    "problem": "Agent frameworks can introduce excessive abstractions and operational complexity.",
+    "approach": [
+      "Define a small state and node model.",
+      "Support tool adapters and local models.",
+      "Add permission boundaries and approval gates.",
+      "Persist traces and checkpoints.",
+      "Test deterministic workflow behavior."
+    ],
+    "components": [
+      "PocketFlow",
+      "Tool adapters",
+      "Local LLM",
+      "State",
+      "Tracing",
+      "Sandboxing"
+    ],
+    "depends_on": [
+      "DEV-002"
+    ],
+    "next_action": "Write a minimal agent contract and one end-to-end tool workflow.",
+    "repo": ""
+  },
+  {
+    "id": "DEV-004",
+    "name": "Capsule-like Executable Documents",
+    "category": "Developer Tools",
+    "type": "Exploration",
+    "status": "Captured",
+    "priority": "Low",
+    "summary": "Explore documents that bundle content, data and interactive behavior and can run like small applications.",
+    "problem": "Static documents cannot always express interactive workflows or executable knowledge.",
+    "approach": [
+      "Study existing systems and licensing.",
+      "Define document format and runtime boundary.",
+      "Prototype a safe, portable example.",
+      "Compare offline execution and portability."
+    ],
+    "components": [
+      "Document format",
+      "Embedded logic",
+      "Runtime",
+      "Sandbox",
+      "Portability"
+    ],
+    "depends_on": [],
+    "next_action": "Research existing implementations and determine whether there is a distinct unmet need.",
+    "repo": ""
+  },
+  {
+    "id": "MED-001",
+    "name": "Story Engine — AI-generated Media",
+    "category": "Creative AI",
+    "type": "Product",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "A workflow for generating episodic stories and media with persistent characters and reusable production steps.",
+    "problem": "AI media workflows often lose continuity between scripts, scenes, characters and rendered outputs.",
+    "approach": [
+      "Maintain story and character memory.",
+      "Generate scripts and scene plans.",
+      "Create images, voice and video assets.",
+      "Render episodes with reproducible pipelines.",
+      "Track provenance and rights."
+    ],
+    "components": [
+      "Story memory",
+      "Script generation",
+      "Image/video generation",
+      "TTS",
+      "Lip sync",
+      "FFmpeg/Remotion"
+    ],
+    "depends_on": [
+      "DEV-003",
+      "AI-002"
+    ],
+    "next_action": "Choose one output format and define a small end-to-end episode pipeline.",
+    "repo": ""
+  },
+  {
+    "id": "EDU-001",
+    "name": "Vidyarthi — Digital Distributed University",
+    "category": "Education",
+    "type": "Platform",
+    "status": "Designed",
+    "priority": "High",
+    "summary": "An offline-first digital university for learning, AI-assisted course creation, research sharing and verifiable credentials.",
+    "problem": "Learning resources, credentials and academic collaboration are fragmented across centralized platforms.",
+    "approach": [
+      "Build a lightweight PWA shell.",
+      "Support courses, learning paths and AI tutors.",
+      "Enable research/thesis sharing.",
+      "Add student and teacher identities.",
+      "Evaluate credentials and governance incrementally.",
+      "Keep P2P and blockchain optional until justified."
+    ],
+    "components": [
+      "HTML5 PWA",
+      "Vanilla JavaScript",
+      "WebAssembly",
+      "PocketBase",
+      "AI course generation",
+      "Credentials",
+      "DAO governance"
+    ],
+    "depends_on": [
+      "NET-004",
+      "KM-001",
+      "DEV-003"
+    ],
+    "next_action": "Freeze MVP scope and separate must-have learning workflows from future DAO/blockchain features.",
+    "repo": "https://github.com/charudatta10/VidyantInstitute"
+  },
+  {
+    "id": "KM-001",
+    "name": "AI Wiki / Digital Garden",
+    "category": "Knowledge Management",
+    "type": "Product",
+    "status": "Exploring",
+    "priority": "High",
+    "summary": "A local-first, Markdown-centered knowledge base with semantic retrieval, linked notes and AI-assisted synthesis.",
+    "problem": "Large personal note collections become difficult to search, connect and maintain.",
+    "approach": [
+      "Use Markdown as source of truth.",
+      "Index with lightweight full-text search.",
+      "Add graph metadata and backlinks.",
+      "Use local LLM for synthesis and maintenance.",
+      "Keep retrieval explainable and avoid mandatory vector infrastructure."
+    ],
+    "components": [
+      "VSCode",
+      "Foam",
+      "QMD",
+      "SQLite",
+      "Pagefind",
+      "Cytoscape",
+      "Local LLM"
+    ],
+    "depends_on": [
+      "DEV-003"
+    ],
+    "next_action": "Define the note schema, indexing pipeline and first useful search experience.",
+    "repo": ""
+  },
+  {
+    "id": "KM-002",
+    "name": "Offline Read-it-later Application",
+    "category": "Knowledge Management",
+    "type": "Product",
+    "status": "Captured",
+    "priority": "Medium",
+    "summary": "A single app for saving articles and reading them offline with tags, search and read-aloud.",
+    "problem": "Saved web content is fragmented and often unavailable offline.",
+    "approach": [
+      "Capture article content.",
+      "Store readable offline copies.",
+      "Add tags and full-text search.",
+      "Support text-to-speech.",
+      "Provide export and backup."
+    ],
+    "components": [
+      "Offline storage",
+      "Reader view",
+      "Tags",
+      "Search",
+      "Read aloud"
+    ],
+    "depends_on": [
+      "KM-001"
+    ],
+    "next_action": "Define capture methods and supported content formats.",
+    "repo": ""
+  },
+  {
+    "id": "KM-003",
+    "name": "Weekly Long-Read Curation",
+    "category": "Knowledge Management",
+    "type": "Workflow",
+    "status": "Captured",
+    "priority": "Low",
+    "summary": "A recurring curated reading workflow: one freely accessible, high-quality article per week, ideally under ten minutes.",
+    "problem": "Useful reading is easy to miss amid excessive feeds and recommendations.",
+    "approach": [
+      "Choose a focused topic each week.",
+      "Prefer original, high-quality sources.",
+      "Keep reading time under ten minutes.",
+      "Archive selections in the knowledge base."
+    ],
+    "components": [
+      "Topic rotation",
+      "Article discovery",
+      "Reading archive"
+    ],
+    "depends_on": [
+      "KM-001"
+    ],
+    "next_action": "Create a simple topic rotation and article quality checklist.",
+    "repo": ""
+  },
+  {
+    "id": "LANG-001",
+    "name": "Minimal Mathematical Language and Script",
+    "category": "Language & Mathematics",
+    "type": "Research",
+    "status": "Exploring",
+    "priority": "Medium",
+    "summary": "Design a compact constructed language and writing system with explicit phonology, grammar and mathematical structure.",
+    "problem": "A minimal language design needs internally consistent sounds, symbols and grammar.",
+    "approach": [
+      "Define phoneme inventory.",
+      "Specify orthography and syllable rules.",
+      "Create minimal grammar and morphology.",
+      "Build examples and test readability.",
+      "Document design rationale."
+    ],
+    "components": [
+      "Vowels",
+      "Consonants",
+      "Phonotactics",
+      "Grammar",
+      "Script"
+    ],
+    "depends_on": [],
+    "next_action": "Consolidate the current vowel/consonant inventory and grammar into a versioned specification.",
+    "repo": ""
+  },
+  {
+    "id": "SEC-001",
+    "name": "Zero-Knowledge Proof Learning and Prototype",
+    "category": "Cryptography",
+    "type": "Research",
+    "status": "Researching",
+    "priority": "Medium",
+    "summary": "Build a small implementation to understand prover/verifier workflows and distinguish signatures from zero-knowledge proofs.",
+    "problem": "Digital signatures prove authenticity but do not automatically provide zero-knowledge privacy guarantees.",
+    "approach": [
+      "Define a simple statement and witness.",
+      "Implement commitment and challenge-response.",
+      "Document completeness, soundness and zero knowledge.",
+      "Compare with signatures and modern proof systems."
+    ],
+    "components": [
+      "Prover",
+      "Verifier",
+      "Witness",
+      "Commitment",
+      "Challenge",
+      "Verification"
+    ],
+    "depends_on": [
+      "NET-004"
+    ],
+    "next_action": "Choose a pedagogical protocol and document its security limitations.",
+    "repo": ""
+  },
+  {
+    "id": "APP-001",
+    "name": "Decimal Calendar and Clock",
+    "category": "Applications",
+    "type": "Product",
+    "status": "Building",
+    "priority": "Medium",
+    "summary": "A clean alternative calendar and clock with Gregorian/decimal conversion and an in-app explanatory calculator chatbot.",
+    "problem": "The calendar concept needs a simple, understandable interface without unrelated conversion clutter.",
+    "approach": [
+      "Keep clock, date, time and calendar.",
+      "Name months after flowers and days after planets.",
+      "Implement bidirectional Gregorian/decimal conversion.",
+      "Add app-aware calculation and explanation chatbot.",
+      "Remove unrelated UI and text."
+    ],
+    "components": [
+      "Clock",
+      "Calendar",
+      "Date conversion",
+      "Flower month names",
+      "Planet day names",
+      "App chatbot"
+    ],
+    "depends_on": [],
+    "next_action": "Validate conversion rules and test boundary dates, leap years and timezone behavior.",
+    "repo": ""
+  },
+  {
+    "id": "ENG-001",
+    "name": "Essential Oil and Hydrosol Distiller",
+    "category": "Applied Engineering",
+    "type": "Personal Project",
+    "status": "Exploring",
+    "priority": "Low",
+    "summary": "Design a low-cost home distillation apparatus with passive cooling and separate oil/hydrosol collection.",
+    "problem": "A practical small distiller needs to be affordable, safe and easy to fabricate.",
+    "approach": [
+      "Design single-pot collector.",
+      "Explore passive water-cooled double-wall lid.",
+      "Separate essential oil and hydrosol.",
+      "Create dimensioned drawings and safety notes.",
+      "Estimate materials under the target budget."
+    ],
+    "components": [
+      "Boiler pot",
+      "Condenser lid",
+      "Collector",
+      "Cooling path",
+      "CAD"
+    ],
+    "depends_on": [],
+    "next_action": "Prepare a safe concept drawing and bill of materials; review pressure and heat hazards.",
+    "repo": ""
+  },
+  {
+    "id": "ENG-002",
+    "name": "Garden Waste Management Structure",
+    "category": "Applied Engineering",
+    "type": "Personal Project",
+    "status": "Exploring",
+    "priority": "Low",
+    "summary": "A practical low-cost structure for handling dry leaves and small twigs in a constrained garden location.",
+    "problem": "Open burning near walls and trees creates fire and smoke risks.",
+    "approach": [
+      "Prefer composting or managed green-waste collection.",
+      "Design a ventilated leaf bay if appropriate.",
+      "Keep combustible material away from structures and trees.",
+      "Avoid an open-burning design."
+    ],
+    "components": [
+      "Leaf bay",
+      "Ventilation",
+      "Composting",
+      "Site clearance"
+    ],
+    "depends_on": [],
+    "next_action": "Measure the site and select a non-burning waste-management approach.",
+    "repo": ""
+  },
+  {
+    "id": "ENG-003",
+    "name": "Small Garden Fireplace Exploration",
+    "category": "Applied Engineering",
+    "type": "Personal Project",
+    "status": "Captured",
+    "priority": "Low",
+    "summary": "Explore whether a small garden fireplace is practical and safe in the available outdoor space.",
+    "problem": "A compact fire feature may be unsafe where clearances from walls, trees and combustible materials are limited.",
+    "approach": [
+      "Check local fire rules and site clearances.",
+      "Prefer not to burn garden waste in the fireplace.",
+      "Use a certified, purpose-built unit only if safe clearances are available."
+    ],
+    "components": [
+      "Site plan",
+      "Clearances",
+      "Fire safety",
+      "Material selection"
+    ],
+    "depends_on": [
+      "ENG-002"
+    ],
+    "next_action": "Reassess feasibility against measured clearances and local safety guidance.",
+    "repo": ""
+  },
+  {
+    "id": "EXP-001",
+    "name": "USB Passthrough and Virtualization Experiments",
+    "category": "Systems Exploration",
+    "type": "Exploration",
+    "status": "Captured",
+    "priority": "Low",
+    "summary": "Technical experiments with USB passthrough, QEMU, VirtualBox and Ubuntu boot environments.",
+    "problem": "USB device access in virtual machines can be affected by host permissions, device filters and controller configuration.",
+    "approach": [
+      "Record host and guest configuration.",
+      "Compare QEMU and VirtualBox USB behavior.",
+      "Test safe device passthrough workflows.",
+      "Document repeatable setup steps."
+    ],
+    "components": [
+      "Windows",
+      "QEMU",
+      "VirtualBox",
+      "USB",
+      "Ubuntu"
+    ],
+    "depends_on": [],
+    "next_action": "Capture a reproducible test matrix for the USB device and VM configuration.",
+    "repo": ""
+  }
+]
