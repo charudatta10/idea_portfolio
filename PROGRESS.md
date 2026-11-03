@@ -12,7 +12,7 @@ This repository starts with an imported catalogue, not a claim that all projects
 
 ## Update cadence
 
-Review weekly for active projects and monthly for the full portfolio.
+Review weekly for active projects and monthly for the full portfolio. Use the [GTD board](docs/board.md) during reviews: one next action per idea, check off completed tasks and write the next.
 
 For each update:
 1. Record the completed milestone and evidence.

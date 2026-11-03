@@ -13,6 +13,11 @@ This repository is designed to serve as a portfolio landing page or starter proj
 - Easy to customize with your own content and styling
 - Lightweight structure for quick setup and deployment
 
+## Documentation
+
+- [GTD Board](docs/board.md) — Area → Project → Idea → Phase → Task view with next actions
+- [Taxonomy](docs/taxonomy.md), [Architecture](docs/architecture.md), [Decisions](docs/decisions.md)
+
 ## Quick Start
 
 1. Clone the repository:
