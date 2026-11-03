@@ -1,57 +1,64 @@
 # Idea Portfolio
 
-A local-first, open-source registry for capturing, connecting, prioritizing and progressing research, software, product and engineering ideas.
+A personal portfolio project for showcasing ideas, projects, skills, and contact information in a clean and modern format.
 
-## Start here
+## Overview
 
-Open `index.html` directly in a modern browser. The wiki works without a build step, server, backend or external dependency. It stores progress in browser local storage and supports JSON export/import.
+This repository is designed to serve as a portfolio landing page or starter project for presenting your work online. It is intentionally simple to extend, customize, and adapt to your personal brand.
 
-## Contents
+## Features
 
-- `index.html` — single-page searchable wiki and progress dashboard.
-- `data/ideas.json` — canonical idea catalogue.
-- `data/projects.json` — five strategic umbrella initiatives.
-- `PROGRESS.md` — human-readable progress snapshot and operating rules.
-- `ROADMAP.md` — staged portfolio roadmap.
-- `IDEAS.md` — catalogue index.
-- `ideas/` — category summaries.
-- `docs/` — architecture, taxonomy and decision principles.
+- Responsive layout for desktop and mobile devices
+- Sections for about, projects, skills, and contact
+- Easy to customize with your own content and styling
+- Lightweight structure for quick setup and deployment
 
-## Run
+## Quick Start
 
-Double-click `index.html`, or serve the directory with any static file server. No npm, Node or package installation is required.
+1. Clone the repository:
+   ```bash
+   git clone <your-repository-url>
+   cd idea_portfolio
+   ```
+2. Open the project in your editor.
+3. Add or update your content in the HTML/CSS/JS files.
+4. Preview locally with a simple static server:
+   ```bash
+   python3 -m http.server 8000
+   ```
+5. Visit `http://localhost:8000` in your browser.
 
-## Editing and persistence
+## Suggested Project Structure
 
-The page lets you update each idea's status, priority, progress percentage, next action and notes. Changes are saved in local storage for that browser. Use **Export backup** regularly. Use **Import backup** to restore a JSON export on another device. The page never silently writes changes back to the repository; commit updated JSON files when you want to publish changes.
+```text
+idea_portfolio/
+├── README.md
+├── index.html
+├── styles.css
+├── script.js
+└── assets/
+```
 
-## Status lifecycle
+## Customization
 
-`Captured → Exploring → Researching → Designed → Building → Validating → Released`
+Update the following areas to match your personal portfolio:
 
-`Paused` and `Archived` are allowed side states. Status is a workflow label, not a claim that the idea is technically validated.
+- Personal name and title
+- About section
+- Project cards and descriptions
+- Skills and experience
+- Social links and contact details
+- Color scheme and typography
 
-## Progress interpretation
+## Deployment
 
-Progress percentages are manually maintained planning estimates, not automatically inferred completion metrics. A captured idea starts at 0%. Set progress based on completed, reviewable milestones.
+This project can be deployed to any static hosting service such as:
 
-## Repository conventions
-
-- Stable IDs: category prefix plus sequence (for example `AI-003`).
-- Keep ideas atomic; use projects to group related ideas.
-- Record dependencies by idea ID.
-- Separate validated facts from hypotheses in notes.
-- Prefer a small, testable next action over broad intentions.
-
-## Suggested workflow
-
-1. Capture a new idea with a stable ID.
-2. Write the problem before choosing a technology.
-3. Link it to an umbrella project where appropriate.
-4. Choose one next action.
-5. Update status and progress when evidence changes.
-6. Review the portfolio monthly and archive ideas deliberately.
+- GitHub Pages
+- Netlify
+- Vercel
+- Firebase Hosting
 
 ## License
 
-MIT. See `LICENSE`.
+This project is provided as a starting point for your own portfolio. You can modify and distribute it freely for personal or professional use.
