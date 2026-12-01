@@ -58,7 +58,7 @@
       "AI-004"
     ],
     "next_action": "Write a minimal architecture specification for two modalities before expanding scope.",
-    "repo": "",
+    "repo": "https://github.com/charudatta10/PGAN-DNN",
     "notes": "Exploratory architecture; validate each component through ablation."
   },
   {
@@ -178,7 +178,7 @@
       "DEV-003"
     ],
     "next_action": "Choose a narrow vulnerability class and define a safe evaluation dataset.",
-    "repo": ""
+    "repo": "https://github.com/charudatta10/ctf-training-lab"
   },
   {
     "id": "AI-007",
@@ -238,7 +238,7 @@
       "NET-003"
     ],
     "next_action": "Write the protocol scope and smallest two-peer demo.",
-    "repo": ""
+    "repo": "https://github.com/chaito10/banana"
   },
   {
     "id": "NET-002",
@@ -327,7 +327,7 @@
       "EDU-001"
     ],
     "next_action": "Write a decision note comparing blockchain, transparency log and signed database approaches.",
-    "repo": ""
+    "repo": "https://github.com/chaito10/minara"
   },
   {
     "id": "NET-005",
@@ -385,7 +385,7 @@
       "DEV-003"
     ],
     "next_action": "Define the smallest vertical slice: inspect repository, propose patch, run tests, show diff.",
-    "repo": ""
+    "repo": "https://github.com/chaito10/agent"
   },
   {
     "id": "DEV-002",
@@ -414,7 +414,7 @@
       "DEV-003"
     ],
     "next_action": "Audit the current Nucleus prototype and define the shell/app boundary.",
-    "repo": "https://chaito10.github.io/Nucleus/"
+    "repo": "https://github.com/chaito10/Nucleus"
   },
   {
     "id": "DEV-003",
@@ -444,7 +444,7 @@
       "DEV-002"
     ],
     "next_action": "Write a minimal agent contract and one end-to-end tool workflow.",
-    "repo": ""
+    "repo": "https://github.com/chaito10/agent"
   },
   {
     "id": "DEV-004",
@@ -535,7 +535,7 @@
       "DEV-003"
     ],
     "next_action": "Freeze MVP scope and separate must-have learning workflows from future DAO/blockchain features.",
-    "repo": "https://github.com/charudatta10/VidyantInstitute"
+    "repo": "https://github.com/chaito10/VidyantInstitute"
   },
   {
     "id": "KM-001",
@@ -566,7 +566,7 @@
       "DEV-003"
     ],
     "next_action": "Define the note schema, indexing pipeline and first useful search experience.",
-    "repo": ""
+    "repo": "https://github.com/charudatta10/link-net"
   },
   {
     "id": "KM-002",
@@ -648,7 +648,7 @@
     ],
     "depends_on": [],
     "next_action": "Consolidate the current vowel/consonant inventory and grammar into a versioned specification.",
-    "repo": ""
+    "repo": "https://github.com/chaito10/usgl"
   },
   {
     "id": "SEC-001",
@@ -705,7 +705,7 @@
     ],
     "depends_on": [],
     "next_action": "Validate conversion rules and test boundary dates, leap years and timezone behavior.",
-    "repo": ""
+    "repo": "https://github.com/charudatta10/project-tile"
   },
   {
     "id": "ENG-001",

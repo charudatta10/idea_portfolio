@@ -4,14 +4,16 @@ A personal portfolio project for showcasing ideas, projects, skills, and contact
 
 ## Overview
 
-This repository is designed to serve as a portfolio landing page or starter project for presenting your work online. It is intentionally simple to extend, customize, and adapt to your personal brand.
+This repository is a local-first, static portfolio/wiki for tracking ideas, projects, dependencies, and next actions. It links idea records to GitHub repositories from [chaito10](https://github.com/chaito10) and [charudatta10](https://github.com/charudatta10).
 
 ## Features
 
-- Responsive layout for desktop and mobile devices
-- Sections for about, projects, skills, and contact
-- Easy to customize with your own content and styling
-- Lightweight structure for quick setup and deployment
+- Searchable idea wiki with status, priority, and progress
+- Umbrella projects with linked repositories
+- GTD Kanban board by phase
+- Next steps / timeline view
+- Connection diagram for idea dependencies
+- Local browser edits with JSON export/import backup
 
 ## Documentation
 
@@ -22,47 +24,47 @@ This repository is designed to serve as a portfolio landing page or starter proj
 
 1. Clone the repository:
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/charudatta10/idea_portfolio.git
    cd idea_portfolio
    ```
-2. Open the project in your editor.
-3. Add or update your content in the HTML/CSS/JS files.
-4. Preview locally with a simple static server:
+2. Open `index.html` directly, or preview locally with a simple static server:
    ```bash
-   python3 -m http.server 8000
+   python -m http.server 8000
    ```
-5. Visit `http://localhost:8000` in your browser.
+3. Visit `http://localhost:8000` in your browser.
 
-## Suggested Project Structure
+## Project Structure
 
 ```text
 idea_portfolio/
 ├── README.md
 ├── index.html
-├── styles.css
-├── script.js
-└── assets/
+├── data/
+│   ├── ideas.json
+│   └── projects.json
+├── docs/
+│   ├── board.md
+│   ├── architecture.md
+│   ├── decisions.md
+│   └── taxonomy.md
+└── ideas/
 ```
 
-## Customization
+## Data Workflow
 
-Update the following areas to match your personal portfolio:
+- Edit content in the UI for quick local iteration.
+- Export a backup from the UI before moving browsers/devices.
+- Commit canonical changes to `data/ideas.json` and `data/projects.json`.
+- Keep `index.html` seed data aligned with the JSON files when publishing.
 
-- Personal name and title
-- About section
-- Project cards and descriptions
-- Skills and experience
-- Social links and contact details
-- Color scheme and typography
+## Linked GitHub Profiles
+
+- [chaito10](https://github.com/chaito10)
+- [charudatta10](https://github.com/charudatta10)
 
 ## Deployment
 
-This project can be deployed to any static hosting service such as:
-
-- GitHub Pages
-- Netlify
-- Vercel
-- Firebase Hosting
+This project can be deployed to any static hosting service such as GitHub Pages, Netlify, Vercel, or Firebase Hosting.
 
 ## License
 
